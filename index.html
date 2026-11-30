@@ -643,6 +643,7 @@ function taoNhanDang(){
   if(!SR) return null;
   var r=new SR();
   r.lang='en-US'; r.continuous=true; r.interimResults=true; r.maxAlternatives=1;
+  momTuKhoa(r);
   // iOS KHÔNG bao giờ bật isFinal -> ghép lại toàn bộ kết quả mỗi lần,
   // giữ bản dài nhất của phiên nhận dạng hiện tại.
   r.onresult=function(e){
@@ -663,6 +664,28 @@ function taoNhanDang(){
   };
   return r;
 }
+/* Mớm từ vựng của câu hỏi cho bộ nhận dạng, để nó bớt nghe nhầm
+   (ví dụ "the latter" hay bị nghe thành "the ladder").
+   Chrome chỉ áp dụng được ở chế độ nhận dạng trên máy; chỗ nào không hỗ trợ thì bỏ qua. */
+function tuGoiYCua(ma){
+  var c = timCau(ma); if(!c) return [];
+  var bo = {do:1,you:1,the:1,and:1,are:1,for:1,what:1,why:1,how:1,your:1,that:1,this:1,
+            with:1,about:1,would:1,think:1,like:1,describe:1,explain:1,people:1,some:1};
+  var ds = (c.q.tk || []).slice();
+  String(c.q.hoi||'').toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).forEach(function(w){
+    if(w.length>=4 && !bo[w] && ds.indexOf(w)<0) ds.push(w);
+  });
+  return ds.slice(0,24);
+}
+function momTuKhoa(r){
+  try{
+    if(!S || !('phrases' in r) || !window.SpeechRecognitionPhrase) return;
+    var ds = tuGoiYCua(S.maCau);
+    if(!ds.length) return;
+    r.phrases = ds.map(function(p){ return new SpeechRecognitionPhrase(p, 2.0) });
+  }catch(e){ /* trình duyệt không hỗ trợ thì thôi, nhận dạng vẫn chạy */ }
+}
+
 function veChep(tam){
   var el=$('lChep'); if(!el) return;
   if(!coNhanDang()) return;
