@@ -87,6 +87,19 @@
   .chep{background:var(--nen);border:1px dashed var(--xanhvien);border-radius:12px;padding:12px;
         margin-top:12px;font-size:15px;min-height:70px;max-height:230px;overflow:auto}
   .chep .tam{color:var(--xam);font-style:italic}
+  .nx{border:2px solid var(--xanh);border-radius:14px;margin-top:14px;overflow:hidden}
+  .nx .dau{background:var(--xanh);color:#fff;padding:10px 13px;font-weight:800;font-size:15px;
+           display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .nx .than{padding:13px;background:#fff}
+  .nx h4{margin:14px 0 6px;font-size:15px;color:var(--xanhdam)}
+  .nx h4:first-child{margin-top:0}
+  .nx .m{border-left:3px solid var(--vien);padding:2px 0 2px 11px;margin:8px 0;font-size:15px}
+  .nx .sai{color:var(--do);text-decoration:line-through}
+  .nx .dung{color:var(--xanhdam);font-weight:700}
+  .nx .gt{color:var(--xam);font-size:13.5px;display:block}
+  .nx .ipa{font-family:"Segoe UI",system-ui;background:var(--vangnhat);color:var(--vang);
+           border-radius:6px;padding:0 6px;font-weight:700}
+  .nx .tot{background:var(--xanhnhat);border-radius:10px;padding:11px;font-size:15px;line-height:1.65}
   .tb{padding:11px 13px;border-radius:10px;margin:10px 0;font-size:14.5px;font-weight:600}
   .tb.ok{background:var(--xanhnhat);color:var(--xanhdam)}
   .tb.loi{background:var(--donhat);color:var(--do)}
@@ -227,7 +240,16 @@
           <li>nói <b>bằng tiếng Anh</b>, <b>đúng nội dung câu hỏi</b> em đã chọn.</li>
         </ul>
         <p class="nho">Máy chỉ đếm thời gian <b>thực sự có tiếng nói</b> – bật micro rồi để đó sẽ không được tính.
-          Hệ thống <b>không chấm điểm và không nhận xét</b>, chỉ ghi lại để cô biết em đã luyện hay chưa.</p>
+          Hệ thống <b>không chấm điểm, không cho band</b>, chỉ ghi lại để cô biết em đã luyện hay chưa.</p>
+        <h3 style="margin-top:14px">📝 Xin nhận xét bài nói</h3>
+        <ul style="padding-left:20px">
+          <li>Trong buổi luyện, bấm <b>📝 Nói &amp; xin nhận xét</b> rồi trả lời câu hỏi một lượt cho trọn vẹn.</li>
+          <li>Nói xong bấm <b>⏹ Nói xong</b>, chờ khoảng nửa phút. Máy sẽ chỉ ra <b>lỗi ngữ pháp</b>,
+              <b>lỗi phát âm kèm phiên âm IPA</b>, <b>từ hay hơn nên dùng</b> và <b>một câu trả lời mẫu</b>.</li>
+          <li>Phần này giới hạn <b id="hdNX">10</b> lượt mỗi ngày cho mỗi em.</li>
+          <li>Thời gian nói lúc xin nhận xét <b>vẫn được cộng</b> vào mục tiêu trong ngày.</li>
+          <li>Nhận xét do máy tạo nên có thể chưa chuẩn 100% – chỗ nào lạ thì hỏi lại cô.</li>
+        </ul>
         <div id="hdNghiemTuc"></div>
         <button class="nhe" style="width:100%;margin-top:8px" onclick="thoatHoc()">Đổi tên / đổi lớp</button>
       </div>
@@ -259,14 +281,16 @@
     <div class="hang" style="justify-content:center;margin-top:6px">
       <button class="chinh" id="lBD" onclick="batDauNoi()">⏺ Bắt đầu nói</button>
       <button class="nhe" id="lTam" onclick="tamDung()" disabled>⏸ Tạm dừng</button>
+      <button class="nhe" id="lNXbt" onclick="xinNhanXet()">📝 Nói &amp; xin nhận xét</button>
       <button class="nhe" onclick="moDoiCau()">🔄 Đổi câu hỏi</button>
       <button class="do" onclick="ketThucBuoi(false)">⏹ Kết thúc buổi luyện</button>
     </div>
     <div id="lTB"></div>
+    <div id="lNX"></div>
     <div class="chep" id="lChep"><span class="nho">Hệ thống đang ghi nhận phần nói của em…</span></div>
     <div class="nho" style="margin-top:10px">
-      Máy chỉ ghi lại <b>số phút</b> và <b>lời em nói</b> để cô kiểm tra – <b>không chấm điểm, không nhận xét</b>.
-      Em cứ nói thoải mái, sai cũng không sao. <b>OPEN YOUR MOUTH!</b>
+      Máy ghi lại <b>số phút</b> và <b>lời em nói</b> để cô kiểm tra. Muốn được chữa bài thì bấm
+      <b>📝 Nói &amp; xin nhận xét</b>. Em cứ nói thoải mái, sai cũng không sao. <b>OPEN YOUR MOUTH!</b>
     </div>
   </div>
 </section>
@@ -337,6 +361,8 @@ function veCauHinh(){
       + '<li>Để <b>màn hình sáng</b> và <b>đừng chuyển sang ứng dụng khác</b> khi đang nói – máy sẽ ngừng nghe và ngừng đếm giờ.</li>'
       + '<li>Nếu mở link trong <b>Zalo / Messenger</b>, bấm dấu <b>⋯</b> → <b>"Mở bằng trình duyệt"</b> thì mới dùng được micro.</li></ul>';
   }
+  if($('hdNX')) $('hdNX').textContent = CFG.gioiHanNhanXet || 10;
+  if($('hdNXkhoi')) $('hdNXkhoi').style.display = CFG.batNhanXet ? '' : 'none';
   $('vaoThietBi').innerHTML = CFG.chiLaptop
     ? 'một chiếc <b>laptop / máy tính</b> và trình duyệt <b>Google Chrome</b> (hoặc Microsoft Edge)'
     : 'một chiếc <b>laptop / máy tính</b> có micro. Bạn nào <b>không có laptop</b> thì dùng điện thoại';
@@ -460,6 +486,9 @@ function isMobile(){
   if(/Macintosh/.test(ua) && navigator.maxTouchPoints>1) return true;
   return window.matchMedia && matchMedia('(pointer: coarse)').matches && !matchMedia('(pointer: fine)').matches;
 }
+var LA_ANDROID = /Android/i.test(navigator.userAgent);
+var LA_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent)
+          || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints>1);
 function coNhanDang(){ return !!(window.SpeechRecognition||window.webkitSpeechRecognition) }
 function fsEl(){ return document.fullscreenElement||document.webkitFullscreenElement||null }
 function fsSupported(){ var d=document.documentElement;
@@ -574,17 +603,24 @@ window.addEventListener('blur',function(){
 });
 
 /* ===================== MICRO + NHẬN DẠNG ===================== */
-var MIC = { stream:null, ac:null, an:null, buf:null, dong:null, to:0 };
+var MIC = { stream:null, ac:null, an:null, buf:null, dong:null, to:0, daXinQuyen:false };
+/* Android: nhận dạng giọng nói tranh micro với luồng đo âm lượng -> chỉ xin quyền
+   rồi nhả micro ra ngay, để phần nhận dạng dùng. Số giây tính theo số từ chép được. */
 function moMic(){
-  if(MIC.stream) return Promise.resolve();
+  if(MIC.stream || MIC.daXinQuyen) return Promise.resolve();
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)
     return Promise.reject(new Error('Trình duyệt không hỗ trợ micro'));
   return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})
     .then(function(st){
-      MIC.stream=st;
+      if(LA_ANDROID && coNhanDang()){
+        st.getTracks().forEach(function(t){ t.stop() });   // nhả micro cho nhận dạng
+        MIC.daXinQuyen=true; MIC.stream=null; return;
+      }
+      MIC.stream=st; MIC.daXinQuyen=true;
       try{
         var AC=window.AudioContext||window.webkitAudioContext;
         MIC.ac=new AC();
+        if(MIC.ac.state==='suspended') MIC.ac.resume();
         var src=MIC.ac.createMediaStreamSource(st);
         MIC.an=MIC.ac.createAnalyser(); MIC.an.fftSize=1024; src.connect(MIC.an);
         MIC.buf=new Uint8Array(MIC.an.fftSize);
@@ -594,7 +630,7 @@ function moMic(){
 function dongMic(){
   try{ MIC.stream && MIC.stream.getTracks().forEach(function(t){t.stop()}) }catch(e){}
   try{ MIC.ac && MIC.ac.close() }catch(e){}
-  MIC.stream=null; MIC.ac=null; MIC.an=null;
+  MIC.stream=null; MIC.ac=null; MIC.an=null; MIC.daXinQuyen=false;
 }
 function doTieng(){
   if(!MIC.an) return 0.05;
@@ -607,17 +643,24 @@ function taoNhanDang(){
   if(!SR) return null;
   var r=new SR();
   r.lang='en-US'; r.continuous=true; r.interimResults=true; r.maxAlternatives=1;
+  // iOS KHÔNG bao giờ bật isFinal -> ghép lại toàn bộ kết quả mỗi lần,
+  // giữ bản dài nhất của phiên nhận dạng hiện tại.
   r.onresult=function(e){
-    var tam='';
-    for(var i=e.resultIndex;i<e.results.length;i++){
-      var t=e.results[i][0].transcript;
-      if(e.results[i].isFinal) S.banChep += (S.banChep?' ':'')+String(t).trim();
-      else tam += t;
+    if(!S) return;
+    var all='';
+    for(var i=0;i<e.results.length;i++){
+      var t=String((e.results[i][0]||{}).transcript||'').trim();
+      if(t) all += (all?' ':'')+t;
     }
-    veChep(tam);
+    if(all.length > (S.chepPhien||'').length) S.chepPhien = all;
+    S.banChep = ((S.chepGoc||'') + ' ' + (S.chepPhien||'')).trim();
+    veChep('');
   };
   r.onerror=function(e){ if(e.error==='not-allowed'||e.error==='service-not-allowed') S.ndLoi=true };
-  r.onend=function(){ if(S && S.dangNoi && !S.ndLoi){ try{ r.start() }catch(e){} } };
+  r.onend=function(){
+    if(S){ S.chepGoc = S.banChep || ''; S.chepPhien = ''; }   // chốt lại trước khi nhận dạng chạy tiếp
+    if(S && S.dangNoi && !S.ndLoi){ try{ r.start() }catch(e){} }
+  };
   return r;
 }
 function veChep(tam){
@@ -628,15 +671,144 @@ function veChep(tam){
   el.scrollTop = el.scrollHeight;
 }
 
+/* ============ NHẬN XÉT BẰNG AI ============ */
+var NX = { rec:null, stream:null, dem:null, batDau:0, dangGhi:false };
+
+function wavTuBuffer(buf){                      // AudioBuffer -> WAV 16kHz mono
+  var tyLe = 16000, goc = buf.sampleRate, kenh = buf.getChannelData(0);
+  var n = Math.floor(kenh.length * tyLe / goc), pcm = new Int16Array(n);
+  for(var i=0;i<n;i++){
+    var v = kenh[Math.floor(i * goc / tyLe)] || 0;
+    pcm[i] = Math.max(-1, Math.min(1, v)) * 0x7FFF;
+  }
+  var b = new ArrayBuffer(44 + pcm.length*2), d = new DataView(b);
+  function S4(o,t){ for(var i=0;i<t.length;i++) d.setUint8(o+i, t.charCodeAt(i)) }
+  S4(0,'RIFF'); d.setUint32(4, 36+pcm.length*2, true); S4(8,'WAVE'); S4(12,'fmt ');
+  d.setUint32(16,16,true); d.setUint16(20,1,true); d.setUint16(22,1,true);
+  d.setUint32(24,tyLe,true); d.setUint32(28,tyLe*2,true); d.setUint16(32,2,true);
+  d.setUint16(34,16,true); S4(36,'data'); d.setUint32(40, pcm.length*2, true);
+  for(var j=0;j<pcm.length;j++) d.setInt16(44+j*2, pcm[j], true);
+  return new Uint8Array(b);
+}
+function sangBase64(u8){
+  var s='', b=0x8000;
+  for(var i=0;i<u8.length;i+=b) s += String.fromCharCode.apply(null, u8.subarray(i, i+b));
+  return btoa(s);
+}
+
+function xinNhanXet(){
+  if(!S || NX.dangGhi) return;
+  if(!CFG.batNhanXet){
+    tb('lTB','cho','Phần nhận xét chưa được cô bật. Em cứ luyện nói bình thường nhé.'); return;
+  }
+  if(S.dangNoi) tamDung();                       // tắt nhận dạng để khỏi tranh micro
+  $('lNX').innerHTML='';
+  tb('lTB','cho','Đang mở micro để ghi bài nói…');
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})
+  .then(function(st){
+    NX.stream=st;
+    var mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus'
+             : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '');
+    NX.rec = mime ? new MediaRecorder(st,{mimeType:mime}) : new MediaRecorder(st);
+    var cuc=[];
+    NX.rec.ondataavailable=function(e){ if(e.data&&e.data.size) cuc.push(e.data) };
+    NX.rec.onstop=function(){ xuLyNhanXet(new Blob(cuc,{type:NX.rec.mimeType||'audio/webm'})) };
+    NX.rec.start();
+    NX.dangGhi=true; NX.batDau=Date.now();
+    veNutNX(true);
+    clearInterval(NX.dem);
+    NX.dem=setInterval(function(){
+      var g=Math.round((Date.now()-NX.batDau)/1000), con=CFG.giayToiDaNhanXet-g;
+      tb('lTB','ok','🔴 Đang ghi bài nói của em… <b>'+mmss(g)+'</b> (còn '+mmss(Math.max(0,con))+'). '
+        + 'Nói xong bấm <b>⏹ Nói xong</b>.');
+      if(con<=0) dungNhanXet();
+    },500);
+  })
+  .catch(function(e){
+    tb('lTB','loi','Chưa dùng được micro ('+(e.name||'lỗi')+'). Em bấm Cho phép / Allow rồi thử lại.');
+  });
+}
+function dungNhanXet(){
+  if(!NX.dangGhi) return;
+  NX.dangGhi=false; clearInterval(NX.dem); veNutNX(false);
+  try{ NX.rec && NX.rec.state!=='inactive' && NX.rec.stop() }catch(e){}
+}
+function veNutNX(dangGhi){
+  var b=$('lNXbt'); if(!b) return;
+  b.textContent = dangGhi ? '⏹ Nói xong' : '📝 Nói & xin nhận xét';
+  b.className = dangGhi ? 'do' : 'nhe';
+  b.onclick = dangGhi ? dungNhanXet : xinNhanXet;
+}
+function xuLyNhanXet(blob){
+  try{ NX.stream && NX.stream.getTracks().forEach(function(t){t.stop()}) }catch(e){}
+  NX.stream=null;
+  var giay = Math.round((Date.now()-NX.batDau)/1000);
+  if(giay < 5 || !blob.size){ tb('lTB','loi','Bài nói quá ngắn. Em nói ít nhất 15–20 giây nhé.'); return }
+  tb('lTB','cho','Đang gửi bài nói cho cô máy nghe… (khoảng 15–40 giây, em chờ chút)');
+  blob.arrayBuffer().then(function(ab){
+    var AC=window.AudioContext||window.webkitAudioContext, ac=new AC();
+    return ac.decodeAudioData(ab).then(function(buf){ try{ac.close()}catch(e){} return buf });
+  }).then(function(buf){
+    var b64 = sangBase64(wavTuBuffer(buf));
+    run('apiNhanXet',[ST.token,{maCau:S.maCau, giay:giay, banChep:S.banChep||'', audio:b64}],
+      function(r){
+        if(!r.ok) return tb('lTB','loi',esc(r.msg||'Chưa lấy được nhận xét.'));
+        tb('lTB','ok','✅ Có nhận xét rồi, em kéo xuống xem.');
+        veNhanXet(r, giay);
+        // lời nói do AI chép được cũng dùng để tính phút
+        if(r.transcript){
+          run('apiGhiDoan',[ST.token,{maCau:S.maCau, giayNoi:giay, banChep:r.transcript, coNhanDang:true}],
+            function(g){ if(g && g.ok && g.hopLe){ ST.phutHomNay=g.phutHopLeHomNay; veHeader(); veDongHo() } },
+            function(){});
+        }
+      },
+      function(m){ tb('lTB','loi','Chưa lấy được nhận xét: '+esc(m)) });
+  }).catch(function(e){
+    tb('lTB','loi','Không đọc được bản ghi trên máy này. Em thử lại bằng Chrome nhé.');
+  });
+}
+function veNhanXet(r, giay){
+  function ds(arr, ve){ return arr && arr.length ? arr.map(ve).join('') : '' }
+  var h = '<div class="nx"><div class="dau"><span>📝 Nhận xét bài nói ('+mmss(giay)+')</span>'
+        + '<span style="font-weight:600;opacity:.85">còn '+(r.conLai!=null?r.conLai:'?')+' lượt hôm nay</span></div>'
+        + '<div class="than">';
+  if(r.tomTat) h += '<div class="tot">'+esc(r.tomTat)+'</div>';
+  if(r.transcript) h += '<h4>Em đã nói</h4><div class="m" style="color:var(--xam)">'+esc(r.transcript)+'</div>';
+
+  var g = ds(r.nguPhap, function(x){
+    return '<div class="m"><span class="sai">'+esc(x.sai)+'</span> → <span class="dung">'+esc(x.sua)+'</span>'
+         + (x.giai_thich? '<span class="gt">=> '+esc(x.giai_thich)+'</span>':'')+'</div>' });
+  if(g) h += '<h4>✏️ Ngữ pháp</h4>'+g;
+
+  var p = ds(r.phatAm, function(x){
+    return '<div class="m"><b>'+esc(x.tu)+'</b> <span class="ipa">'+esc(x.ipa||'')+'</span>'
+         + (x.em_doc_thanh? ' <span class="sai">'+esc(x.em_doc_thanh)+'</span>':'')
+         + (x.meo? '<span class="gt">=> '+esc(x.meo)+'</span>':'')+'</div>' });
+  if(p) h += '<h4>🔊 Phát âm</h4>'+p;
+
+  var t = ds(r.tuVung, function(x){
+    return '<div class="m">'+esc(x.thay_vi)+' → <span class="dung">'+esc(x.dung)+'</span>'
+         + (x.nghia? '<span class="gt">'+esc(x.nghia)+'</span>':'')+'</div>' });
+  if(t) h += '<h4>💡 Nói hay hơn</h4>'+t;
+
+  if(r.totHon) h += '<h4>⭐ Câu trả lời mẫu cho em</h4><div class="tot">'+esc(r.totHon)+'</div>';
+  if(!g && !p && !t) h += '<div class="m" style="color:var(--xam)">Lần này cô máy không tìm thấy lỗi nào đáng kể.</div>';
+  h += '<div class="nho" style="margin-top:12px">Nhận xét do máy tạo, có thể chưa chuẩn 100%. '
+     + 'Chỗ nào em thấy lạ thì hỏi lại cô nhé.</div></div></div>';
+  $('lNX').innerHTML=h;
+  $('lNX').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
 /* ===================== BUỔI LUYỆN ===================== */
 function batDauBuoi(maCau, useFs){
   closeGuard();
   S = { started:true, done:false, pause:false, useFs:(CFG.antiCheat && !!useFs), viol:0, lastV:0,
-        batDau:Date.now(), maCau:maCau, banChep:'', ndLoi:false, nd:null, dangNoi:false,
+        batDau:Date.now(), maCau:maCau, banChep:'', chepGoc:'', chepPhien:'', ndLoi:false, nd:null, dangNoi:false,
         giayDoan:0, giayTong:0, phutHopLe:0, soCau:0, dsCau:[maCau], guiDoan:0 };
   hien('scChon',false); hien('scLuyen',true);
   $('ltPhai').innerHTML='';
-  veCauLuyen(); veDongHo(); veChep('');
+  veCauLuyen(); veDongHo(); veChep(''); veNutNX(false);
+  if($('lNXbt')) $('lNXbt').style.display = CFG.batNhanXet ? '' : 'none';
   if(!coNhanDang()) $('lChep').innerHTML='<span class="nho">🎙 Hệ thống đang ghi nhận phần nói của em…</span>';
   tb('lTB','ok','Bấm <b>⏺ Bắt đầu nói</b> rồi nói bằng tiếng Anh nhé. OPEN YOUR MOUTH!');
   window.scrollTo(0,0);
@@ -657,21 +829,30 @@ function batDauNoi(){
   if(!S || S.dangNoi) return;
   moMic().then(function(){
     S.dangNoi=true; S.ndLoi=false;
+    S.chepGoc = S.banChep || ''; S.chepPhien = '';
     S.nd = taoNhanDang(); if(S.nd){ try{ S.nd.start() }catch(e){} }
     $('lBD').disabled=true; $('lTam').disabled=false;
     tb('lTB','ok','🔴 Đang nghe… em nói bằng tiếng Anh, nói càng nhiều càng tốt.');
     clearInterval(MIC.dong);
-    var coTieng=false;
+    var coTieng=false, chepTruoc=(S.banChep||'').length;
     MIC.dong=setInterval(function(){
-      var rms=doTieng();
-      $('lSong').style.width=Math.min(100,rms*500)+'%';
-      if(rms>0.012) coTieng=true;
+      if(MIC.an){
+        var rms=doTieng();
+        $('lSong').style.width=Math.min(100,rms*500)+'%';
+        if(rms>0.012) coTieng=true;
+      }
       MIC.to=(MIC.to||0)+100;
       if(MIC.to>=1000){
         MIC.to=0;
+        if(!MIC.an){
+          // Android: coi là có tiếng khi lời chép được dài thêm
+          var nay=(S.banChep||'').length;
+          coTieng = nay>chepTruoc; chepTruoc=nay;
+          $('lSong').style.width=(coTieng?60:0)+'%';
+        }
         if(coTieng){ S.giayDoan++; S.giayTong++; veDongHo() }
         coTieng=false;
-        if(S.giayDoan >= CFG.tuDongLuuPhut*60) luuDoan(false);   // tự lưu tạm
+        if(S.giayDoan >= CFG.tuDongLuuPhut*60) luuDoan(false);
       }
     },100);
   }).catch(function(e){
@@ -692,7 +873,7 @@ function tamDung(){
 function luuDoan(imLang, xong){
   if(!S) { xong && xong(); return; }
   var giay=S.giayDoan, chep=S.banChep, ma=S.maCau;
-  S.giayDoan=0; S.banChep=''; veChep('');
+  S.giayDoan=0; S.banChep=''; S.chepGoc=''; S.chepPhien=''; veChep('');
   if(giay < CFG.doanToiThieu){
     if(giay>0 && !imLang) tb('lTB','cho','Đoạn vừa rồi quá ngắn (dưới '+CFG.doanToiThieu+' giây) nên chưa được ghi nhận.');
     xong && xong(); return;
@@ -776,6 +957,8 @@ function ketThucBuoi(tuDong){
     if(!ok){ S.pause=false; kiemTraFsSauOverlay(); return; }
   }
   S.done=true; S.pause=true;
+  if(NX.dangGhi) dungNhanXet();
+  try{ NX.stream && NX.stream.getTracks().forEach(function(t){t.stop()}) }catch(e){}
   if(S.dangNoi) tamDung();
   clearInterval(MIC.dong);
   if(tuDong) guardBox('<div class="gi2">⛔</div><h3>Buổi luyện đã tự kết thúc</h3>'
