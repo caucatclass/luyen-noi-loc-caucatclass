@@ -604,18 +604,14 @@ window.addEventListener('blur',function(){
 
 /* ===================== MICRO + NHẬN DẠNG ===================== */
 var MIC = { stream:null, ac:null, an:null, buf:null, dong:null, to:0, daXinQuyen:false };
-/* Android: nhận dạng giọng nói tranh micro với luồng đo âm lượng -> chỉ xin quyền
-   rồi nhả micro ra ngay, để phần nhận dạng dùng. Số giây tính theo số từ chép được. */
+/* Đo âm lượng để biết em có đang nói thật hay không. Dùng trên mọi thiết bị:
+   đây là bằng chứng đáng tin nhất, không phụ thuộc vào việc máy có chép được lời hay không. */
 function moMic(){
   if(MIC.stream || MIC.daXinQuyen) return Promise.resolve();
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)
     return Promise.reject(new Error('Trình duyệt không hỗ trợ micro'));
   return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})
     .then(function(st){
-      if(LA_ANDROID && coNhanDang()){
-        st.getTracks().forEach(function(t){ t.stop() });   // nhả micro cho nhận dạng
-        MIC.daXinQuyen=true; MIC.stream=null; return;
-      }
       MIC.stream=st; MIC.daXinQuyen=true;
       try{
         var AC=window.AudioContext||window.webkitAudioContext;
