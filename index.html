@@ -683,7 +683,7 @@ function taoNhanDang(){
   if(!SR) return null;
   var r=new SR();
   r.lang='en-US'; r.continuous=true; r.interimResults=true; r.maxAlternatives=1;
-  momTuKhoa(r);
+  // KHÔNG mớm từ khoá: Chrome báo "phrases-not-supported" rồi ngừng chép lời (momTuKhoa(r) đã tắt)
   // iOS KHÔNG bao giờ bật isFinal -> ghép lại toàn bộ kết quả mỗi lần,
   // giữ bản dài nhất của phiên nhận dạng hiện tại.
   r.onresult=function(e){
