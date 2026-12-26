@@ -250,7 +250,7 @@
           <li>Trong buổi luyện, bấm <b>📝 Nói &amp; xin nhận xét</b> rồi trả lời câu hỏi một lượt cho trọn vẹn.</li>
           <li>Nói xong bấm <b>⏹ Nói xong</b>, chờ khoảng nửa phút. Máy sẽ chỉ ra <b>lỗi ngữ pháp</b>,
               <b>lỗi phát âm kèm phiên âm IPA</b>, <b>từ hay hơn nên dùng</b> và <b>một câu trả lời mẫu</b>.</li>
-          <li>Phần này giới hạn <b id="hdNX">10</b> lượt mỗi ngày cho mỗi em.</li>
+          <li>Phần này giới hạn <b id="hdNX">2</b> lượt mỗi ngày cho mỗi em.</li>
           <li>Thời gian nói lúc xin nhận xét <b>vẫn được cộng</b> vào mục tiêu trong ngày.</li>
           <li>Nhận xét do máy tạo nên có thể chưa chuẩn 100% – chỗ nào lạ thì hỏi lại cô.</li>
         </ul>
@@ -405,7 +405,7 @@ function veCauHinh(){
       + '<li>Để <b>màn hình sáng</b> và <b>đừng chuyển sang ứng dụng khác</b> khi đang nói – máy sẽ ngừng nghe và ngừng đếm giờ.</li>'
       + '<li>Nếu mở link trong <b>Zalo / Messenger</b>, bấm dấu <b>⋯</b> → <b>"Mở bằng trình duyệt"</b> thì mới dùng được micro.</li></ul>';
   }
-  if($('hdNX')) $('hdNX').textContent = CFG.gioiHanNhanXet || 10;
+  if($('hdNX')) $('hdNX').textContent = CFG.gioiHanNhanXet || 2;
   if($('hdNXkhoi')) $('hdNXkhoi').style.display = CFG.batNhanXet ? '' : 'none';
   $('vaoThietBi').innerHTML = CFG.chiLaptop
     ? 'một chiếc <b>laptop / máy tính</b> và trình duyệt <b>Google Chrome</b> (hoặc Microsoft Edge)'
@@ -802,6 +802,16 @@ setInterval(function(){
 }, 30000);
 
 /* ============ NHẬN XÉT BẰNG AI ============ */
+/** true nếu cả bản ghi không có đoạn 0,5 giây nào đủ tiếng */
+function imLang(buf){
+  var x=buf.getChannelData(0), n=Math.round(buf.sampleRate/2);
+  for(var i=0;i<x.length;i+=n){
+    var t=0, het=Math.min(x.length,i+n);
+    for(var j=i;j<het;j++) t+=x[j]*x[j];
+    if(Math.sqrt(t/(het-i))>0.005) return false;
+  }
+  return true;
+}
 var NX = { rec:null, stream:null, dem:null, batDau:0, dangGhi:false };
 
 function wavTuBuffer(buf){                      // AudioBuffer -> WAV 16kHz mono
@@ -834,9 +844,9 @@ function xinNhanXet(){
   if(S.dangNoi) tamDung();                       // tắt nhận dạng để khỏi tranh micro
   $('lNX').innerHTML='';
   tb('lTB','cho','Đang mở micro để ghi bài nói…');
-  moMic().then(function(){ return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}) })
-  .then(function(st){
-    NX.stream=st;
+  moMic().then(function(){
+    var st=MIC.stream;
+    if(!st) throw new Error('khong co micro');
     NX.coTieng=0;
     var mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus'
              : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '');
@@ -872,8 +882,6 @@ function veNutNX(dangGhi){
   b.onclick = dangGhi ? dungNhanXet : xinNhanXet;
 }
 function xuLyNhanXet(blob){
-  try{ NX.stream && NX.stream.getTracks().forEach(function(t){t.stop()}) }catch(e){}
-  NX.stream=null;
   var giay = Math.round((Date.now()-NX.batDau)/1000);
   if(giay < 5 || !blob.size){ tb('lTB','loi','Bài nói quá ngắn. Em nói ít nhất 15–20 giây nhé.'); return }
   tb('lTB','cho','Đang gửi bài nói cho cô máy nghe… (khoảng 15–40 giây, em chờ chút)');
@@ -881,6 +889,8 @@ function xuLyNhanXet(blob){
     var AC=window.AudioContext||window.webkitAudioContext, ac=new AC();
     return ac.decodeAudioData(ab).then(function(buf){ try{ac.close()}catch(e){} return buf });
   }).then(function(buf){
+    if(imLang(buf)) return tb('lTB','loi','⚠️ Bản ghi <b>không có tiếng</b> nên chưa gửi đi, em <b>không bị trừ lượt</b>. '
+      + 'Em mở web bằng Chrome hoặc Safari (không mở trong Zalo), tháo tai nghe Bluetooth rồi thử lại.');
     var b64 = sangBase64(wavTuBuffer(buf));
     run('apiNhanXet',[ST.token,{maCau:S.maCau, giay:giay, giayNoi:Math.round(NX.coTieng), thietBi:thongTinMay(),
                                banChep:S.banChep||'', audio:b64}],
