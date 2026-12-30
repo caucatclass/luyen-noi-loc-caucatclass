@@ -1,0 +1,82 @@
+/* Giao diện màu xanh lá – trắng – xanh than. Muốn bỏ: xoá dòng <link href="giao-dien.css"> trong index.html */
+:root{--than:#16325c;--thannhat:#e8eefb;--vangdong:#f2b134;--xanh:#15803d;--xanhdam:#0f5132;--den:#122440}
+body{background-color:#eaf6ee;background-image:
+  radial-gradient(circle at 8px 8px,rgba(255,255,255,.95) 2px,transparent 3px),
+  radial-gradient(circle at 0 8%,#a9dcb9 0,transparent 30%),
+  radial-gradient(circle at 100% 0,#b8c8ee 0,transparent 32%),
+  radial-gradient(circle at 100% 78%,#a9dcb9 0,transparent 30%),
+  radial-gradient(circle at 4% 100%,#c5d3f2 0,transparent 34%);
+  background-size:44px 44px,100% 100%,100% 100%,100% 100%,100% 100%;background-attachment:fixed}
+header,.lt{background:linear-gradient(100deg,var(--than),#14532d);border-bottom:5px solid var(--vangdong)}
+h1,h2,h3{color:var(--than)}
+button{border-radius:999px}
+button.chinh{background:linear-gradient(135deg,#16a34a,#15803d);border-color:#15803d;box-shadow:0 4px 0 #0f5132}
+button.do{box-shadow:0 4px 0 #7f1d1d}
+.the,.guard .gb{border:0;border-radius:24px;box-shadow:0 8px 24px rgba(22,50,92,.13)}
+
+/* trang vào: thẻ trắng có băng dính và hình dán */
+#scVao .hero{position:relative}
+#scVao .hero::before,#scVao .hero::after{position:absolute;font-size:44px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.18))}
+#scVao .hero::before{content:'🎙️';left:6%;top:42%;transform:rotate(-14deg)}
+#scVao .hero::after{content:'📘';right:6%;top:30%;transform:rotate(12deg)}
+#scVao .hero h1{font-size:28px!important;color:var(--than)!important;letter-spacing:.5px}
+#vaoKhoa{display:inline-block;background:var(--than);color:#fff!important;border-radius:999px;padding:3px 22px;margin:4px 0}
+.quote{background:linear-gradient(115deg,var(--than),#166534);border-radius:24px;box-shadow:0 8px 20px rgba(22,50,92,.25)}
+.quote b{color:var(--vangdong);font-size:19px}
+#scVao .the{position:relative}
+#scVao .the:first-of-type::before,#scVao .the:first-of-type::after{content:'';position:absolute;width:92px;height:24px;top:-11px;opacity:.85}
+#scVao .the:first-of-type::before{left:22px;background:#9fd8b2;transform:rotate(-6deg)}
+#scVao .the:first-of-type::after{right:22px;background:#ffd97d;transform:rotate(6deg)}
+
+/* thanh tab */
+nav button{border:2px solid #fff;box-shadow:0 3px 8px rgba(22,50,92,.12)}
+nav button.on{background:var(--than);border-color:var(--than)}
+
+/* lưới buổi học nhiều ô màu */
+#vP1:has(>.ds),#vP2:has(>.ds){display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:14px}
+.ds{display:grid}
+.ds>button{flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:118px;border-radius:22px;
+  border:3px solid #fff;font-size:16.5px;padding:16px 18px;box-shadow:0 8px 18px rgba(22,50,92,.14);transition:transform .15s}
+.ds>button:hover{transform:translateY(-4px) rotate(-.6deg)}
+.ds>button .phai,.ds>button .phai.ok{background:rgba(255,255,255,.85);color:var(--than);border-radius:999px;padding:2px 12px}
+.ds>button .phai.ok{color:#15803d}
+.ds:nth-child(6n+1)>button{background:#d5f0de;color:#0f5132}
+.ds:nth-child(6n+2)>button{background:#dbe6fb;color:#16325c}
+.ds:nth-child(6n+3)>button{background:#1f6b41;color:#fff}
+.ds:nth-child(6n+4)>button{background:#fdeec4;color:#6b4a00}
+.ds:nth-child(6n+5)>button{background:#24467a;color:#fff}
+.ds:nth-child(6n)>button{background:#d3eef0;color:#0d4f56}
+
+/* thẻ câu hỏi */
+.nhan{background:var(--than);color:#fff;border:0;padding:3px 16px;margin-top:12px}
+.thecau{border:0;border-left:8px solid var(--xanh);border-radius:20px;padding:16px;margin:10px 0;box-shadow:0 6px 18px rgba(22,50,92,.12)}
+.thecau:nth-of-type(even){border-left-color:var(--than)}
+.thecau .q{color:var(--than);font-size:17.5px}
+.cauto{background:#fff;border:3px solid var(--than);border-radius:22px}
+.cauto .q{color:var(--than)}
+
+/* phần chung P-E-P */
+.pep-chung{background:#fff;border-radius:24px;padding:16px;margin:10px 0 6px;box-shadow:0 8px 24px rgba(22,50,92,.14);border-top:8px solid var(--than)}
+.pep-chung>summary{cursor:pointer;font-weight:800;font-size:17px;color:var(--than)}
+.pep-duong{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}
+.pep-duong span{color:#fff;font-weight:800;border-radius:999px;padding:3px 14px;font-size:13.5px}
+.pep-duong i{font-style:normal;color:var(--than)}
+.pep-duong .p{background:#15803d}.pep-duong .e{background:#1d4ed8}.pep-duong .x{background:#a16207}
+.pep-cot{display:grid;gap:10px}
+.pep-o{border-radius:18px;padding:12px 14px}
+.pep-o h4{margin:0 0 4px;font-size:16px}
+.pep-o p{margin:4px 0;font-size:14.5px}
+.pep-dan{font-weight:700}
+.pep-nhom{display:block;font-size:13px;margin-top:8px}
+.pep-tu{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pep-tu span{background:#fff;border-radius:999px;padding:2px 11px;font-size:13.5px;font-weight:600;color:var(--den)}
+.p{--nen:#dcf3e3;--dam:#15803d}.e{--nen:#e2ebfd;--dam:#1d4ed8}.x{--nen:#fdf0cc;--dam:#a16207}
+.pep-o.p,.pep-o.e,.pep-o.x{background:var(--nen)}
+.pep-o h4{color:var(--dam)}
+
+/* bài mẫu từng câu */
+.pep-rieng{margin-top:12px;border-top:2px dashed #cbd8ee;padding-top:10px}
+.pep-rieng>summary{cursor:pointer;font-weight:800;color:var(--than);background:var(--thannhat);border-radius:999px;padding:6px 16px;display:inline-block}
+.pep-y{background:var(--nen);border-left:6px solid var(--dam);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:15.5px;line-height:1.7}
+.pep-nhan{display:inline-block;background:var(--dam);color:#fff;border-radius:6px;padding:0 8px;font-size:11.5px;font-weight:800;text-transform:uppercase;margin-right:4px;vertical-align:1px}
+.hero img{background:#fff;border-radius:50%;padding:6px;box-shadow:0 8px 20px rgba(22,50,92,.18)}
