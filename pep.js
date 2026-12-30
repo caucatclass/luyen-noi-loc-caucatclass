@@ -633,3 +633,10 @@ veMau = function(){
   if(S && /^F1-/.test(S.maCau)){ var e=$('lMau'); if(e) e.innerHTML=''; return; }
   veMauGoc();
 };
+
+// Nút "← Tất cả buổi / chủ đề" và tab PHASE 1 / PHASE 2: vẽ lại danh sách buổi rồi mới chuyển tab
+var moTabGoc = moTab;
+moTab = function(t){
+  if((t==='p1'||t==='p2') && ST.nd) veDanhSach();
+  moTabGoc(t);
+};
